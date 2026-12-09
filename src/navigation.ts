@@ -17,7 +17,7 @@ function subscribe(cb: () => void) {
   }
 }
 
-const getPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
+const getPath = () => window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/'
 
 export function usePath() {
   return useSyncExternalStore(subscribe, getPath, () => '/')

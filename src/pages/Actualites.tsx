@@ -81,7 +81,7 @@ export function ArticleDetail({ slug }: { slug: string }) {
   return (
     <>
       <PageHero eyebrow={d.title} title={a.title} crumbs={[{ to: '/actualites', label: 'Actualités' }]}>
-        <div className="meta" style={{ color: '#c9d6e3' }}>
+        <div className="meta">
           <span><Icon name="calendar" className="inline-icon" /> {formatDate(a.date)}</span>
           <ExampleTag show={a.exemple} />
         </div>

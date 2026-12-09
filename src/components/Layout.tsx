@@ -31,16 +31,40 @@ function Header() {
 
   return (
     <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
-      <div className="container header-inner">
-        <Link to="/" className="brand" onClick={close}>
-          <img
-            src="/logo/CivicAction-horizontal-couleur.svg"
-            alt="Civic’Action Sénégal – accueil"
-            width="200"
-            height="54"
-          />
-        </Link>
-        <nav id="menu" className={`main-nav${open ? ' open' : ''}`} aria-label="Navigation principale">
+      {/* Niveau 1 : logo, coordonnées, boutons */}
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <Link to="/" className="brand" onClick={close}>
+            <img src="/logo/CivicAction-horizontal-couleur.svg" alt="Civic’Action Sénégal – accueil" width="220" height="60" />
+          </Link>
+          <div className="topbar-contact">
+            <a href={`tel:${ORG.phones[0].replace(/\s/g, '')}`}>
+              <Icon name="phone" /> {ORG.phones[0]}
+            </a>
+            <a href={`mailto:${ORG.email}`}>
+              <Icon name="mail" /> {ORG.email}
+            </a>
+          </div>
+          <div className="topbar-actions">
+            <Link to="/contact" className="btn btn-outline btn-sm">Nous contacter</Link>
+            <Link to="/nous-rejoindre" className="btn btn-green btn-sm">Nous rejoindre</Link>
+          </div>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="menu"
+            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <Icon name={open ? 'close' : 'menu'} />
+          </button>
+        </div>
+      </div>
+
+      {/* Niveau 2 : barre de navigation colorée */}
+      <nav id="menu" className={`navbar${open ? ' open' : ''}`} aria-label="Navigation principale">
+        <div className="container">
           <ul>
             {NAV.map((item) => (
               <li key={item.to}>
@@ -54,22 +78,14 @@ function Header() {
             <Link to="/nous-rejoindre" className="btn btn-green" onClick={close}>
               Nous rejoindre <Icon name="arrow" />
             </Link>
+            <p>
+              <a href={`mailto:${ORG.email}`}>{ORG.email}</a>
+              <br />
+              <a href={`tel:${ORG.phones[0].replace(/\s/g, '')}`}>{ORG.phones[0]}</a>
+            </p>
           </div>
-        </nav>
-        <Link to="/nous-rejoindre" className="btn btn-green header-cta">
-          Nous rejoindre
-        </Link>
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-expanded={open}
-          aria-controls="menu"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <Icon name={open ? 'close' : 'menu'} />
-        </button>
-      </div>
+        </div>
+      </nav>
     </header>
   )
 }

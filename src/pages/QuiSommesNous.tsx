@@ -1,6 +1,6 @@
 import { Link } from '../router'
 import { Icon } from '../components/Icon'
-import { CtaBand, PageHero, Photo } from '../components/ui'
+import { CtaBand, KeyPoints, PageHero, Photo } from '../components/ui'
 import { useMeta } from '../components/useMeta'
 import { IMPACT, INTRO, MISSION, ORG, VALUES, VISION } from '../data/site'
 
@@ -23,15 +23,17 @@ export default function QuiSommesNous() {
         <div className="container split">
           <div>
             <div className="eyebrow">Notre histoire</div>
-            <h2>Une association née de l’engagement des jeunes</h2>
+            <h2>Une association née de l’engagement des <span className="hl">jeunes</span></h2>
             {INTRO.map((p) => (
               <p key={p} className="lead">{p}</p>
             ))}
-            <dl className="facts">
-              <div><dt>Création</dt><dd>{ORG.founded}</dd></div>
-              <div><dt>Statut</dt><dd>{ORG.status}</dd></div>
-              <div><dt>Siège</dt><dd>Ziguinchor, Sénégal</dd></div>
-            </dl>
+            <KeyPoints
+              items={[
+                <><strong>Création :</strong> {ORG.founded}</>,
+                <><strong>Statut :</strong> {ORG.status.toLowerCase()}</>,
+                <><strong>Siège :</strong> {ORG.address}</>,
+              ]}
+            />
           </div>
           <Photo tone="navy" note="Photo de l’équipe à ajouter" />
         </div>
@@ -57,7 +59,7 @@ export default function QuiSommesNous() {
         <div className="container">
           <div className="section-head center">
             <div className="eyebrow">Nos valeurs</div>
-            <h2>Ce qui nous guide</h2>
+            <h2>Ce qui nous <span className="hl">guide</span></h2>
             <p>{IMPACT}</p>
           </div>
           <div className="grid grid-3">
